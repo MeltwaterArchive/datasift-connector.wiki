@@ -1,4 +1,4 @@
-The following fields in the reader.json file that you need to edit correspond to the following (all values in this file are GNIP values):
+The following fields in the reader.json file that you need to edit correspond to the following (all fields in this file are GNIP values):
 
 **Account:** The name of your GNIP account name.  Usually it is the name of your company and it is located at the top right corner of your GNIP Console Dashboard.
 
