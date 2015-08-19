@@ -1,8 +1,8 @@
 By default, Kafka conserves the past 7 days of messaging, which can take up a fair deal of disk space in a production system.
 
-To alter the retention time for Kafka messaging, we'll need to update the Kafka config, server.properties
+To alter the retention time for Kafka messaging, we'll need to update the Kafka config file: kafka/config/server.properties
 
-In the case of the datasift-connector, chef is responsible for building the Kafka config (and will rewrite server.properties for each redeployment), so we'll need to update the local datasift-connector/chef/nodes/datasift-connector.json with a "log_retention_hours" value added to the kafka.broker object.
+In the case of the datasift-connector, chef is responsible for building the Kafka config (and will rewrite kafka/config/server.properties each time it rebuilds), so we'll need to update the local datasift-connector/chef/nodes/datasift-connector.json with a "log_retention_hours" value added to the kafka.broker object.
 
 For example:
 
@@ -21,7 +21,7 @@ For example:
     }
     ....
 
-When datasift-connector is redeployed, /var/kafka/config/server.properties (in your vagrant / EC2 instance) will now have log.retention.hours=48 
+When datasift-connector is rebuilt, /var/kafka/config/server.properties (in your vagrant / EC2 instance) will now have log.retention.hours=48 
 
 Other Kafka config properties can be added as well: http://kafka.apache.org/07/configuration.html
 
