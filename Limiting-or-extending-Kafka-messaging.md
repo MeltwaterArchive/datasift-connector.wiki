@@ -21,7 +21,7 @@ For example:
     }
     ....
 
-When datasift-connector is redeployed, log.retention.hours will be set to 48 hours (2 days) in /var/kafka/config/server.properties in your vagrant / EC2 instance. 
+When datasift-connector is redeployed, /var/kafka/config/server.properties (in your vagrant / EC2 instance) will now have log.retention.hours=48 
 
 Other Kafka config properties can be added as well: http://kafka.apache.org/07/configuration.html
 
