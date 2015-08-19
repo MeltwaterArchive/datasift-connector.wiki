@@ -19,6 +19,7 @@ For example:
         "zookeeper_connection_timeout_ms": 15000
       }
     }
+    ....
 
 When datasift-connector is redeployed, log.retention.hours will be set to 48 hours (2 days) in /var/kafka/config/server.properties in your vagrant / EC2 instance. 
 
