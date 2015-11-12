@@ -24,6 +24,7 @@ These errors are caused by the hostname being incorrectly written which means th
 
 
 Below is a possible workaround which has worked in previous cases
+
      1) Add line to /opt/kafka/config/server.properties:
      host.name=127.0.0.1
 
@@ -33,6 +34,7 @@ Below is a possible workaround which has worked in previous cases
      supervisorctl restart datasift-writer
 
 If the above doesn't work:
+
      1) Add line to /etc/hosts:
      127.0.0.1 ip-172-30-1-157.ec2.internal
 
