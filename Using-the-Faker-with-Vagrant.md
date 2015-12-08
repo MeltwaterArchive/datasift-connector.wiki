@@ -2,9 +2,11 @@ The Faker is a simple tool written to allow you to verify data can successfully 
 
 1. Start by updating your reader and writer config files to tell the connector where data will be flowing from and to:
   
-  1.a. `sudo vi /etc/datasift/gnip-reader/reader.json`
-  Update the `gnip.host` value to `http://localhost:5001`
+  1.a. Update the `gnip.host` value to `http://localhost:5001`
 
+  ```
+  sudo vi /etc/datasift/gnip-reader/reader.json
+  ```
   ```
   {
     "kafka": {
@@ -34,9 +36,11 @@ The Faker is a simple tool written to allow you to verify data can successfully 
     }
   }
   ```
-  1.b. `sudo vi /etc/datasift/datasift-writer/writer.json`
-  Update the `datasift.base_url` and `datasift.port` values to `http://localhost:5002`
+  1.b. Update the `datasift.base_url` and `datasift.port` values to `http://localhost:5002`
 
+  ```
+  sudo vi /etc/datasift/datasift-writer/writer.json
+  ```
   ```
   {
     "zookeeper": {
@@ -72,15 +76,15 @@ The Faker is a simple tool written to allow you to verify data can successfully 
   ```
 3. Now the connector knows where your Faker data will flow from and to, we can start the Faker services:
 
-  3.a. Start the `gnip-faker`
+  3.a. Start the `gnip-faker` with default settings
   
   ```
   cd /vagrant/gnip-faker/
-  ./server.js 5002 data/raw.json 4 500
+  ./server.js
   ```
-  3.b. Start the `datasift-ingestion-faker`
+  3.b. Start the `datasift-ingestion-faker` with default settings
 
   ```
-  node /vagrant/datasift-ingestion-faker/server.js 5002 ERROR BULK
+  node /vagrant/datasift-ingestion-faker/server.js
   ```
 4. Take a look at your Grafana Dashboard at [localhost:3000](http://localhost:3000); you should now see data flowing through your connector
